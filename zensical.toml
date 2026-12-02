@@ -12,7 +12,8 @@ nav = [
   "tests_on_paper.md",
   "command_line.md",
   "build.md",
-  "history.md"
+  "history.md",
+  { "Screenshots" = "screenshots.md"}
 ]
 
 [project.theme]
