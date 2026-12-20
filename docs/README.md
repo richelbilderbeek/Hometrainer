@@ -46,7 +46,6 @@ See [exercises](exercises.md) how to write your own.
 
 ## Links
 
-- [Hometrainer source code](https://github.com/richelbilderbeek/Hometrainer)
 - [HometrainerVcl](https://github.com/richelbilderbeek/HometrainerVcl):
   the original Hometrainer 2 suite, written in C++ Builder
 - [History](history.md) of Hometrainer
