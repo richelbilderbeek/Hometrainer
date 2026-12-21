@@ -444,7 +444,7 @@ void TestQtQuestionDialogs()
     //Click on the image to show it full size
     for (QLabel * const label: d.findChildren<QLabel*>())
     {
-      QMouseEvent e(QEvent::MouseButtonRelease, QPointF(1, 1), Qt::LeftButton, Qt::LeftButton, Qt::NoModifier);
+      QMouseEvent e(QEvent::MouseButtonRelease, QPointF(1, 1), QPointF(1, 1), Qt::LeftButton, Qt::LeftButton, Qt::NoModifier);
       QApplication::sendEvent(label, &e);
       WaitForDialogs();
     }
