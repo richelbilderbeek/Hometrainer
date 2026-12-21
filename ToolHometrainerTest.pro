@@ -7,7 +7,7 @@ TEMPLATE = app
 CONFIG += console
 CONFIG -= app_bundle
 
-SOURCES += testmain.cpp
+SOURCES += testmain.cpp hometrainerextra_test.cpp
 
 # The tests use assert, so NDEBUG must never be defined
 DEFINES -= NDEBUG

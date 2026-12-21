@@ -108,26 +108,32 @@ void ribi::TestHometrainerTestFile() noexcept
   //A test cannot be decrypted with the incorrect key
   {
     const auto test = CreateTest(exercise, 10, 42);
-    try
     {
-      DecryptTest(test, 43);
-      assert(!"Should not get here");
-    }
-    catch (std::invalid_argument&)
-    {
-      //OK
+      bool is_thrown{false};
+      try
+      {
+        DecryptTest(test, 43);
+      }
+      catch (std::invalid_argument&)
+      {
+        is_thrown = true;
+      }
+      assert(is_thrown);
     }
   }
   //An exercise without questions cannot be a test
   {
-    try
     {
-      CreateTest( { "Hometrainer" }, 10, 42);
-      assert(!"Should not get here");
-    }
-    catch (std::invalid_argument&)
-    {
-      //OK
+      bool is_thrown{false};
+      try
+      {
+        CreateTest( { "Hometrainer" }, 10, 42);
+      }
+      catch (std::invalid_argument&)
+      {
+        is_thrown = true;
+      }
+      assert(is_thrown);
     }
   }
 }

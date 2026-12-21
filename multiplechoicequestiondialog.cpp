@@ -107,14 +107,17 @@ void ribi::TestMultipleChoiceQuestionDialog() noexcept
     MultipleChoiceQuestionDialog dialog("-,1+1=,2,3");
     for (const std::string s: { "", "two", "-1", "2", "1x" })
     {
-      try
       {
-        dialog.Submit(s);
-        assert(!"Should not get here");
-      }
-      catch (std::logic_error&)
-      {
-        //OK
+        bool is_thrown{false};
+        try
+        {
+          dialog.Submit(s);
+        }
+        catch (std::logic_error&)
+        {
+          is_thrown = true;
+        }
+        assert(is_thrown);
       }
     }
     assert(!dialog.HasSubmitted());

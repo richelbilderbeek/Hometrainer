@@ -175,15 +175,9 @@ void ribi::QtHometrainerMenuDialog::on_button_score_tests_clicked()
 void ribi::QtHometrainerMenuDialog::on_button_start_exercise_clicked() noexcept
 {
   assert(HasExercise());
-  try
-  {
-    const auto dialog = std::make_shared<HometrainerMainDialog>(m_exercise);
-    ShowDialog(new QtHometrainerMainDialog(dialog, this));
-  }
-  catch (std::exception& e)
-  {
-    ShowMessage(this, e.what(), QMessageBox::Critical);
-  }
+  //Will not throw, as an exercise has questions
+  const auto dialog = std::make_shared<HometrainerMainDialog>(m_exercise);
+  ShowDialog(new QtHometrainerMainDialog(dialog, this));
 }
 
 void ribi::QtHometrainerMenuDialog::on_button_start_test_clicked() noexcept
@@ -249,14 +243,17 @@ void ribi::TestQtHometrainerMenuDialog() noexcept
 
   const std::string test_filename = "qthometrainermenudialog_test_tmp.txt";
   SaveContainer(CreateTest(FileToVector(r.GetExerciseTest()), 10, 42), test_filename);
-  try
   {
-    d.LoadTest(test_filename, 41);
-    assert(!"Should not get here");
-  }
-  catch (std::exception&)
-  {
-    //OK
+    bool is_thrown{false};
+    try
+    {
+      d.LoadTest(test_filename, 41);
+    }
+    catch (std::exception&)
+    {
+      is_thrown = true;
+    }
+    assert(is_thrown);
   }
   assert(!d.HasTest());
   d.LoadTest(test_filename, 42);

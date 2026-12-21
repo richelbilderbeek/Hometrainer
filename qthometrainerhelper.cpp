@@ -12,6 +12,27 @@
 #include "hometrainerhelper.h"
 #include "hometrainerresources.h"
 
+namespace ribi {
+
+///Is this the WebAssembly version, that runs in a web browser?
+#ifdef Q_OS_WASM
+bool is_web_assembly{true};
+#else
+bool is_web_assembly{false};
+#endif
+
+} //~namespace ribi
+
+bool ribi::IsWebAssembly() noexcept
+{
+  return is_web_assembly;
+}
+
+void ribi::SetIsWebAssembly(const bool is_web_assembly_now) noexcept
+{
+  is_web_assembly = is_web_assembly_now;
+}
+
 void ribi::AskInt(
   QWidget * const parent,
   const QString& label,

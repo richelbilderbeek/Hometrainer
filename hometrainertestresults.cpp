@@ -96,14 +96,17 @@ void ribi::TestHometrainerTestResults() noexcept
 {
   //An empty username is not allowed
   {
-    try
     {
-      HometrainerTestResults r(" ");
-      assert(!"Should not get here");
-    }
-    catch (std::invalid_argument&)
-    {
-      //OK
+      bool is_thrown{false};
+      try
+      {
+        HometrainerTestResults r(" ");
+      }
+      catch (std::invalid_argument&)
+      {
+        is_thrown = true;
+      }
+      assert(is_thrown);
     }
   }
   //Plaintext lines

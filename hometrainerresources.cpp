@@ -20,12 +20,7 @@ ribi::HometrainerResources::HometrainerResources()
       const QString filename = i.fileName();
       if (QFile::exists(filename)) continue;
       QFile::copy(resource_filename, filename);
-      if (!QFile::exists(filename))
-      {
-        throw std::runtime_error(
-          "HometrainerResources: cannot create file '" + filename.toStdString() + "'"
-        );
-      }
+      if (!QFile::exists(filename)) throw std::runtime_error("HometrainerResources: cannot create file '" + filename.toStdString() + "'");
       //A file copied from a resource is read-only
       QFile::setPermissions(filename, QFile::ReadOwner | QFile::WriteOwner | QFile::ReadGroup | QFile::ReadOther);
     }

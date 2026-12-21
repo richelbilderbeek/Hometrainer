@@ -103,26 +103,22 @@ void ribi::TestOpenQuestionFactory() noexcept
   //Test valid open questions for validity
   for (const std::string& s: f.GetValidOpenQuestionStrings())
   {
-    try
-    {
-      f.Create(s);
-    }
-    catch (std::exception&)
-    {
-      assert(!"Valid questions must be accepted");
-    }
+    f.Create(s);
   }
   //Test invalid open questions for invalidity
   for (const std::string& s: f.GetInvalidOpenQuestionStrings())
   {
-    try
     {
-      f.Create(s);
-      assert(!"Invalid questions must be rejected");
-    }
-    catch (std::exception&)
-    {
-      //OK
+      bool is_thrown{false};
+      try
+      {
+        f.Create(s);
+      }
+      catch (std::exception&)
+      {
+        is_thrown = true;
+      }
+      assert(is_thrown);
     }
   }
 }

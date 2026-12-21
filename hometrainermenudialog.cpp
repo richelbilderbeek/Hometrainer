@@ -227,7 +227,8 @@ int ribi::HometrainerMenuDialog::ExecuteImpl(const std::vector<std::string>& arg
     }
     return 0;
   }
-  if (a.m_command == "--create-printable-test")
+  //All other commands are handled above
+  assert(a.m_command == "--create-printable-test");
   {
     CheckOutput(a);
     if (a.m_format != "html" && a.m_format != "text")
@@ -244,9 +245,6 @@ int ribi::HometrainerMenuDialog::ExecuteImpl(const std::vector<std::string>& arg
     std::cout << "Created printable test in '" << a.m_output << "'\n";
     return 0;
   }
-  assert(!"Should not get here");
-  Show(GetHelp());
-  return 1;
 }
 
 std::vector<std::string> ribi::HometrainerMenuDialog::GetAbout() const noexcept

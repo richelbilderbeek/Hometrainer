@@ -94,10 +94,7 @@ std::vector<std::string> ribi::FileToVector(const std::string& filename)
     throw std::runtime_error("File '" + filename + "' does not exist");
   }
   std::ifstream f(filename.c_str());
-  if (!f.is_open())
-  {
-    throw std::runtime_error("File '" + filename + "' cannot be read");
-  }
+  if (!f.is_open()) throw std::runtime_error("File '" + filename + "' cannot be read");
   std::vector<std::string> v;
   std::string s;
   while (std::getline(f, s))

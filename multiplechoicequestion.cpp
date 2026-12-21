@@ -163,26 +163,22 @@ void ribi::TestMultipleChoiceQuestion() noexcept
   //Test valid multiple choice questions for validity
   for (const std::string& s: GetValidMultipleChoiceQuestions())
   {
-    try
-    {
-      const MultipleChoiceQuestion q(s);
-    }
-    catch (std::exception&)
-    {
-      assert(!"Valid questions must be accepted");
-    }
+    const MultipleChoiceQuestion q(s);
   }
   //Test invalid multiple choice questions for invalidity
   for (const std::string& s: GetInvalidMultipleChoiceQuestions())
   {
-    try
     {
-      const MultipleChoiceQuestion q(s);
-      assert(!"Invalid questions must be rejected");
-    }
-    catch (std::exception&)
-    {
-      //OK
+      bool is_thrown{false};
+      try
+      {
+        const MultipleChoiceQuestion q(s);
+      }
+      catch (std::exception&)
+      {
+        is_thrown = true;
+      }
+      assert(is_thrown);
     }
   }
   //Test simple get/set

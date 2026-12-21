@@ -65,9 +65,7 @@ void ribi::QtMultipleChoiceQuestionDialog::Submit()
   const bool is_correct = m_dialog.IsAnswerCorrect();
   if (GetShowFeedback())
   {
-    ui->stackedWidget->setCurrentWidget(is_correct
-      ? ui->page_correct
-      : ui->page_incorrect);
+    ui->stackedWidget->setCurrentWidget(is_correct ? ui->page_correct : ui->page_incorrect);
   }
   else
   {

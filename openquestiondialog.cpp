@@ -58,14 +58,17 @@ void ribi::TestOpenQuestionDialog() noexcept
   {
     auto d = OpenQuestionDialogFactory().Create("-,1+1=,2/two");
     d.Submit("2");
-    try
     {
-      d.Submit("2");
-      assert(!"Should not get here");
-    }
-    catch (std::logic_error&)
-    {
-      //OK
+      bool is_thrown{false};
+      try
+      {
+        d.Submit("2");
+      }
+      catch (std::logic_error&)
+      {
+        is_thrown = true;
+      }
+      assert(is_thrown);
     }
   }
 }

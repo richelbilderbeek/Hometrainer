@@ -21,14 +21,11 @@ namespace ribi {
 ///Hence, these functions do not block and call a function when done.
 
 ///Is this the WebAssembly version, that runs in a web browser?
-constexpr bool IsWebAssembly() noexcept
-{
-  #ifdef Q_OS_WASM
-  return true;
-  #else
-  return false;
-  #endif
-}
+bool IsWebAssembly() noexcept;
+
+///Let the dialogs behave as if this is the WebAssembly version, or not.
+///This allows to test the WebAssembly code on the desktop
+void SetIsWebAssembly(const bool is_web_assembly) noexcept;
 
 ///Ask the user for a whole number.
 ///'on_selected' is only called if the user clicks OK

@@ -148,22 +148,25 @@ void ribi::TestQtHometrainerMainDialog() noexcept
   v.push_back(std::make_shared<MultipleChoiceQuestion>("-,1+1=,2,1,3"));
   v.push_back(OpenQuestionFactory().Create("-,1+1=,2/Two/two").Clone());
 
-  //Exercise
+  //Exercise with a multiple choice question
   {
-    const auto dialog = std::make_shared<HometrainerMainDialog>(v);
+    const auto dialog = std::make_shared<HometrainerMainDialog>(std::vector<std::shared_ptr<const Question>>( { v[0] } ));
     QtHometrainerMainDialog d(dialog);
-    assert(d.GetQuestionDialog());
-    if (auto q = dynamic_cast<QtOpenQuestionDialog*>(d.GetQuestionDialog()))
-    {
-      q->SetAnswer("2");
-      q->Submit();
-    }
-    else if (auto r = dynamic_cast<QtMultipleChoiceQuestionDialog*>(d.GetQuestionDialog()))
-    {
-      r->SelectOption(0);
-      r->Submit();
-    }
+    auto r = dynamic_cast<QtMultipleChoiceQuestionDialog*>(d.GetQuestionDialog());
+    assert(r);
+    r->SelectOption(0);
+    r->Submit();
     assert(d.GetDialog().GetNumberCorrect() + d.GetDialog().GetNumberIncorrect() == 1);
+  }
+  //Exercise with an open question
+  {
+    const auto dialog = std::make_shared<HometrainerMainDialog>(std::vector<std::shared_ptr<const Question>>( { v[1] } ));
+    QtHometrainerMainDialog d(dialog);
+    auto q = dynamic_cast<QtOpenQuestionDialog*>(d.GetQuestionDialog());
+    assert(q);
+    q->SetAnswer("2");
+    q->Submit();
+    assert(d.GetDialog().GetNumberCorrect() == 1);
   }
   //Test
   {

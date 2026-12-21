@@ -29,6 +29,8 @@
 #include "qtopenquestiondialog.h"
 #include "question.h"
 
+namespace ribi { void TestHometrainerExtra(); }
+
 #ifdef NDEBUG
 #error "The tests use assert, so NDEBUG must not be defined"
 #endif
@@ -36,10 +38,7 @@
 int main(int argc, char *argv[])
 {
   //The tests do not need a screen
-  if (std::getenv("QT_QPA_PLATFORM") == nullptr)
-  {
-    qputenv("QT_QPA_PLATFORM", "offscreen");
-  }
+  if (std::getenv("QT_QPA_PLATFORM") == nullptr) qputenv("QT_QPA_PLATFORM", "offscreen");
   QApplication a(argc, argv);
 
   //Run the tests in a temporary folder, as these create files
@@ -71,6 +70,7 @@ int main(int argc, char *argv[])
   TestQtHometrainerCreateTestDialog();
   TestQtHometrainerScoreTestsDialog();
   TestQtHometrainerCreatePrintableTestDialog();
+  TestHometrainerExtra();
 
   std::cout << "All tests passed\n";
   return 0;
