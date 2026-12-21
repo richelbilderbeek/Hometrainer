@@ -34,8 +34,6 @@ ribi::QtHometrainerMenuDialog::QtHometrainerMenuDialog(QWidget *parent) noexcept
   ui->label->setPixmap(
     QPixmap(":/resources/ToolHometrainerQuestionmark.png").scaledToHeight(160, Qt::SmoothTransformation)
   );
-  //In a web browser, the example exercises are always available
-  ui->button_create_examples->setVisible(!IsWebAssembly());
   UpdateButtons();
 }
 
@@ -188,25 +186,16 @@ void ribi::QtHometrainerMenuDialog::on_button_start_test_clicked() noexcept
     {
       const std::string username = Trim(name.toStdString());
       if (username.empty()) return;
-      std::string folder;
-      if (IsWebAssembly())
-      {
-        //The results are downloaded when the test is done
-        folder = QDir::currentPath().toStdString();
-      }
-      else
-      {
-        folder = QFileDialog::getExistingDirectory(
-          this, "Please select the folder to save your results in",
-          QString::fromStdString(GetPath(m_test_filename))
-        ).toStdString();
-        if (folder.empty()) return;
-      }
+      const std::string folder = QFileDialog::getExistingDirectory(
+        this, "Please select the folder to save your results in",
+        QString::fromStdString(GetPath(m_test_filename))
+      ).toStdString();
+      if (folder.empty()) return;
       HometrainerTestSession session;
       session.m_username = username;
       session.m_key = m_test_key;
       session.m_results_filename = JoinPath(folder, username + ".txt");
-      if (!IsWebAssembly() && IsRegularFile(session.m_results_filename))
+      if (IsRegularFile(session.m_results_filename))
       {
         const auto answer = QMessageBox::question(this, "Hometrainer",
           QString("The file '") + session.m_results_filename.c_str() + "' already exists. Overwrite it?"

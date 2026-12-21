@@ -1,6 +1,5 @@
 // Extra tests, to test the code that the tests in the classes do not reach,
-// such as the command-line dialogs, the error handling, the user interface
-// and the code for the WebAssembly version.
+// such as the command-line dialogs, the error handling and the user interface.
 // Called by testmain.cpp
 #include <cassert>
 #include <cstdio>
@@ -486,10 +485,8 @@ void TestQtMainDialog()
     Click(*d, "button_quit");
     assert(!d->isVisible());
   }
-  //A visible test that is done, on the desktop and in a web browser
-  for (const bool is_web_assembly: { false, true })
+  //A visible test that is done
   {
-    SetIsWebAssembly(is_web_assembly);
     HometrainerTestSession session;
     session.m_username = "Jane";
     session.m_key = 42;
@@ -497,13 +494,11 @@ void TestQtMainDialog()
     QWidget parent;
     QtHometrainerMainDialog * const d = new QtHometrainerMainDialog(std::make_shared<HometrainerMainDialog>(questions, session), &parent);
     d->show();
-    if (is_web_assembly) Cancel(); //Downloading the results
     dynamic_cast<QtOpenQuestionDialog*>(d->GetQuestionDialog())->SetAnswer("2");
     dynamic_cast<QtOpenQuestionDialog*>(d->GetQuestionDialog())->Submit();
     WaitForDialogs();
     assert(!d->isVisible());
   }
-  SetIsWebAssembly(false);
 }
 
 void TestQtCreateDialogs()
@@ -550,27 +545,6 @@ void TestQtCreateDialogs()
     Click(d, "button_save");
     assert(IsRegularFile("extra_folder/printable.txt"));
   }
-  //In a web browser, an example exercise can be selected or uploaded
-  SetIsWebAssembly(true);
-  {
-    QtHometrainerCreateTestDialog d;
-    d.show();
-    EnterText(HometrainerResources().GetExerciseTest());
-    Click(d, "button_load");
-    EnterText("Upload an exercise from your computer...");
-    SelectFile(exercise);
-    Click(d, "button_load");
-    //An uploaded file that cannot be saved locally, as there is a folder with that name
-    QDir().mkpath("extra_upload");
-    SaveContainer(HometrainerMenuDialog().GetExample(), "extra_upload/extra_folder");
-    EnterText("Upload an exercise from your computer...");
-    SelectFile("extra_upload/extra_folder");
-    Click(d, "button_load");
-    Click(d, "button_create");
-    Cancel(); //Downloading the test
-    Click(d, "button_save");
-  }
-  SetIsWebAssembly(false);
 }
 
 void TestQtScoreTestsDialog()
@@ -602,22 +576,6 @@ void TestQtScoreTestsDialog()
     SelectFile("extra_folder/failing.csv");
     Click(d, "button_save");
   }
-  //In a web browser, results are uploaded one by one
-  SetIsWebAssembly(true);
-  {
-    QtHometrainerScoreTestsDialog d;
-    d.show();
-    SelectFile("extra_alice.txt");
-    Click(d, "button_select");
-    SelectFile("extra_alice.txt");
-    Click(d, "button_select");
-    d.SetSettings(key, 0);
-    Click(d, "button_score");
-    Cancel(); //Downloading the student scores
-    Cancel(); //Downloading the question scores
-    Click(d, "button_save");
-  }
-  SetIsWebAssembly(false);
 }
 
 void TestQtMenuDialog()
@@ -693,17 +651,6 @@ void TestQtMenuDialog()
   SelectFolder(QDir::current().absoluteFilePath("extra_results").toStdString());
   Click(d, "button_start_test");
 
-  //In a web browser
-  SetIsWebAssembly(true);
-  {
-    QtHometrainerMenuDialog e;
-    e.show();
-    e.LoadTest("extra_test.txt", 42);
-    EnterText("Joe");
-    Click(e, "button_start_test");
-    assert(IsRegularFile("Joe.txt"));
-  }
-  SetIsWebAssembly(false);
 
   Click(d, "button_quit");
   assert(!d.isVisible());

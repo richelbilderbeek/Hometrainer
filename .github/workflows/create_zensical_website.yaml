@@ -56,6 +56,9 @@ jobs:
         with:
           version: ${{ env.EMSCRIPTEN_VERSION }}
 
+      - name: Create the source code of the WebAssembly version
+        run: python3 scripts/create_wasm_version.py
+
       - name: Build the WebAssembly version
         run: |
           mkdir build_wasm

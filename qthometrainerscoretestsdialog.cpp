@@ -23,10 +23,6 @@ ribi::QtHometrainerScoreTestsDialog::QtHometrainerScoreTestsDialog(QWidget *pare
     m_scorer{}
 {
   ui->setupUi(this);
-  if (IsWebAssembly())
-  {
-    ui->button_select->setText("Add test results");
-  }
   for (QTableWidget * const table: { ui->table_students, ui->table_questions })
   {
     table->horizontalHeader()->setSectionResizeMode(QHeaderView::ResizeToContents);
@@ -95,7 +91,6 @@ void ribi::QtHometrainerScoreTestsDialog::on_button_save_clicked()
       try
       {
         SaveContainer(questions, questions_filename);
-        if (IsWebAssembly()) DownloadFile(questions_filename);
       }
       catch (std::exception& e)
       {
@@ -127,18 +122,7 @@ void ribi::QtHometrainerScoreTestsDialog::on_button_select_clicked()
   OpenFiles(this, "Please select the test results of the students", "Test results (*.txt);;All files (*)",
     [this](const std::vector<std::string>& filenames)
     {
-      if (!IsWebAssembly())
-      {
-        SetFilenames(filenames);
-        return;
-      }
-      //In a web browser, files are uploaded one at a time
-      std::vector<std::string> v = m_filenames;
-      for (const auto& filename: filenames)
-      {
-        if (std::find(v.begin(), v.end(), filename) == v.end()) v.push_back(filename);
-      }
-      SetFilenames(v);
+      SetFilenames(filenames);
     }
   );
 }

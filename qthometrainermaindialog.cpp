@@ -95,19 +95,9 @@ void ribi::QtHometrainerMainDialog::OnSubmitted(const bool is_correct)
       if (isVisible())
       {
         //Show the message on the parent, as this dialog is closed
-        if (IsWebAssembly())
-        {
-          ShowMessage(parentWidget(), "Test done. Your results are downloaded as '"
-            + QString::fromStdString(GetFileBasename(filename)) + "'. Hand in this file to your teacher."
-          );
-          DownloadFile(filename);
-        }
-        else
-        {
-          ShowMessage(parentWidget(), "Test done. Your results are saved to '"
-            + QString::fromStdString(filename) + "'. Hand in this file to your teacher."
-          );
-        }
+        ShowMessage(parentWidget(), "Test done. Your results are saved to '"
+          + QString::fromStdString(filename) + "'. Hand in this file to your teacher."
+        );
       }
       close();
       return;
